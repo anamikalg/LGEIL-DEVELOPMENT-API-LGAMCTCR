@@ -1,0 +1,41 @@
+
+Data:-------SELeaveApplication--------
+The ConnectionString property has not been initialized.
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Data:-------SELeaveApplication--------
+The ConnectionString property has not been initialized.
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Data:-------SELeaveApplication--------
+ORA-06502: PL/SQL: numeric or value error: character to number conversion error
+ORA-06512: at line 1
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Data:-------SELeaveApplication--------
+ORA-06502: PL/SQL: numeric or value error: character to number conversion error
+ORA-06512: at line 1
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Data:-------SELeaveApplication--------
+ORA-06502: PL/SQL: numeric or value error: character to number conversion error
+ORA-06512: at line 1
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Data:-------SELeaveApplication--------
+Object reference not set to an instance of an object.
+System.Collections.Generic.List`1[LGAMCTCR.Model.StatusReturnProc] UploadMissingSrNo(LGAMCTCR.Model.UploadMissingSrNoModel)
+LGAMCTCR
+Data:-------SELeaveApplication--------
+A generic error occurred in GDI+.
+Void Save(System.String, System.Drawing.Imaging.ImageCodecInfo, System.Drawing.Imaging.EncoderParameters)
+System.Drawing
+Data:-------SELeaveApplication--------
+ORA-06502: PL/SQL: numeric or value error: character to number conversion error
+ORA-06512: at line 1
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR

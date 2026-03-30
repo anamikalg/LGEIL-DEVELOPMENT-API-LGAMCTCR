@@ -1,0 +1,2 @@
+
+Error(ProcessTCR) : ORA-03114: not connected to ORACLE

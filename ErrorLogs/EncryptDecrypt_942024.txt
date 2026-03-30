@@ -1,0 +1,31 @@
+
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR

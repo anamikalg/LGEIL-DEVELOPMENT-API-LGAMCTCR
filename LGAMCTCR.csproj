@@ -1,0 +1,387 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{44186F9D-709C-4FEB-B9A7-C2FFD0702CA0}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>LGAMCTCR</RootNamespace>
+    <AssemblyName>LGAMCTCR</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <UseIISExpress>false</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <TargetFrameworkProfile />
+    <UseGlobalApplicationHostFile />
+    <Use64BitIISExpress />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="MCPG.CCA.Util, Version=1.0.0.0, Culture=neutral, PublicKeyToken=3d7072b2634875da, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\MCPG.CCA.Util.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=3.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>packages\Newtonsoft.Json.3.5.8\lib\35\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.OracleClient" />
+    <Reference Include="System.Net" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Web.Mobile" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="AccessoriesRecord.aspx" />
+    <Content Include="AMCPdfAPI.aspx" />
+    <Content Include="AuthenticationAPI.aspx" />
+    <Content Include="CancelHLPCodeAPI.aspx" />
+    <Content Include="ChangePasswordAPI.aspx" />
+    <Content Include="EstimateoutofWarranty.aspx" />
+    <Content Include="ForgetPasswordAPI.aspx" />
+    <Content Include="HLPPlanCodeAPI.aspx" />
+    <Content Include="IntermediateSubmit.aspx" />
+    <Content Include="LeadGenerationProducts.aspx" />
+    <Content Include="LGAMCTCR.Publish.xml" />
+    <Content Include="ManualBilling.aspx" />
+    <Content Include="ModelPriceAPI.aspx" />
+    <Content Include="Service\LGService.asmx" />
+    <Content Include="SubmitCustBasic_Prod.aspx" />
+    <Content Include="SubmitPurchaseDetailUpdate.aspx" />
+    <Content Include="SubmitRecords.aspx" />
+    <Content Include="SubmitAssetConf.aspx" />
+    <Content Include="SubmitRecordsnew.aspx" />
+    <Content Include="SubmitWaterQualityInformation.aspx" />
+    <Content Include="SynchronizationAPI.aspx" />
+    <Content Include="SyncAssetConf.aspx" />
+    <Content Include="SyncLeadProductDetails.aspx" />
+    <Content Include="SyncLeadReportNDetails.aspx" />
+    <Content Include="SyncPartDetailsNew.aspx" />
+    <Content Include="SyncPartDetails.aspx" />
+    <Content Include="SyncPurchaseDetails.aspx" />
+    <Content Include="SyncStatusAPI.aspx" />
+    <Content Include="TCRNoAPI.aspx" />
+    <Content Include="TCRTaxAPI.aspx" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AccessoriesRecord.aspx.cs">
+      <DependentUpon>AccessoriesRecord.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AccessoriesRecord.aspx.designer.cs">
+      <DependentUpon>AccessoriesRecord.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AMCPdfAPI.aspx.cs">
+      <DependentUpon>AMCPdfAPI.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AMCPdfAPI.aspx.designer.cs">
+      <DependentUpon>AMCPdfAPI.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AuthenticationAPI.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+      <DependentUpon>AuthenticationAPI.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AuthenticationAPI.aspx.designer.cs">
+      <DependentUpon>AuthenticationAPI.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CancelHLPCodeAPI.aspx.cs">
+      <DependentUpon>CancelHLPCodeAPI.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CancelHLPCodeAPI.aspx.designer.cs">
+      <DependentUpon>CancelHLPCodeAPI.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ChangePasswordAPI.aspx.cs">
+      <DependentUpon>ChangePasswordAPI.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ChangePasswordAPI.aspx.designer.cs">
+      <DependentUpon>ChangePasswordAPI.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DataClass.cs" />
+    <Compile Include="EstimateoutofWarranty.aspx.cs">
+      <DependentUpon>EstimateoutofWarranty.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EstimateoutofWarranty.aspx.designer.cs">
+      <DependentUpon>EstimateoutofWarranty.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ForgetPasswordAPI.aspx.cs">
+      <DependentUpon>ForgetPasswordAPI.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ForgetPasswordAPI.aspx.designer.cs">
+      <DependentUpon>ForgetPasswordAPI.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="HLPPlanCodeAPI.aspx.cs">
+      <DependentUpon>HLPPlanCodeAPI.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="HLPPlanCodeAPI.aspx.designer.cs">
+      <DependentUpon>HLPPlanCodeAPI.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="IntermediateSubmit.aspx.cs">
+      <DependentUpon>IntermediateSubmit.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="IntermediateSubmit.aspx.designer.cs">
+      <DependentUpon>IntermediateSubmit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="LeadGenerationProducts.aspx.cs">
+      <DependentUpon>LeadGenerationProducts.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="LeadGenerationProducts.aspx.designer.cs">
+      <DependentUpon>LeadGenerationProducts.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ManualBilling.aspx.cs">
+      <DependentUpon>ManualBilling.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ManualBilling.aspx.designer.cs">
+      <DependentUpon>ManualBilling.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ModelPriceAPI.aspx.cs">
+      <DependentUpon>ModelPriceAPI.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ModelPriceAPI.aspx.designer.cs">
+      <DependentUpon>ModelPriceAPI.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Model\CryptLib.cs" />
+    <Compile Include="Model\ServiceEntityLGAttendance.cs" />
+    <Compile Include="Model\ServiceEntityLGTCRDetail.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ServiceMethod\CommonMethod.cs" />
+    <Compile Include="ServiceMethod\ServiceLGAttendance.cs" />
+    <Compile Include="ServiceMethod\ServiceLGTCRDetail.cs" />
+    <Compile Include="Service\LGService.asmx.cs">
+      <DependentUpon>LGService.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="SubmitCustBasic_Prod.aspx.cs">
+      <DependentUpon>SubmitCustBasic_Prod.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SubmitCustBasic_Prod.aspx.designer.cs">
+      <DependentUpon>SubmitCustBasic_Prod.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SubmitPurchaseDetailUpdate.aspx.cs">
+      <DependentUpon>SubmitPurchaseDetailUpdate.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SubmitPurchaseDetailUpdate.aspx.designer.cs">
+      <DependentUpon>SubmitPurchaseDetailUpdate.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SubmitRecords.aspx.cs">
+      <DependentUpon>SubmitRecords.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SubmitRecords.aspx.designer.cs">
+      <DependentUpon>SubmitRecords.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SubmitAssetConf.aspx.cs">
+      <DependentUpon>SubmitAssetConf.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SubmitAssetConf.aspx.designer.cs">
+      <DependentUpon>SubmitAssetConf.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SubmitRecordsnew.aspx.cs">
+      <DependentUpon>SubmitRecordsnew.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SubmitRecordsnew.aspx.designer.cs">
+      <DependentUpon>SubmitRecordsnew.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SubmitWaterQualityInformation.aspx.cs">
+      <DependentUpon>SubmitWaterQualityInformation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SubmitWaterQualityInformation.aspx.designer.cs">
+      <DependentUpon>SubmitWaterQualityInformation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SynchronizationAPI.aspx.cs">
+      <DependentUpon>SynchronizationAPI.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SynchronizationAPI.aspx.designer.cs">
+      <DependentUpon>SynchronizationAPI.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SyncAssetConf.aspx.cs">
+      <DependentUpon>SyncAssetConf.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SyncAssetConf.aspx.designer.cs">
+      <DependentUpon>SyncAssetConf.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SyncLeadProductDetails.aspx.cs">
+      <DependentUpon>SyncLeadProductDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SyncLeadProductDetails.aspx.designer.cs">
+      <DependentUpon>SyncLeadProductDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SyncLeadReportNDetails.aspx.cs">
+      <DependentUpon>SyncLeadReportNDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SyncLeadReportNDetails.aspx.designer.cs">
+      <DependentUpon>SyncLeadReportNDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SyncPartDetailsNew.aspx.cs">
+      <DependentUpon>SyncPartDetailsNew.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SyncPartDetailsNew.aspx.designer.cs">
+      <DependentUpon>SyncPartDetailsNew.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SyncPartDetails.aspx.cs">
+      <DependentUpon>SyncPartDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SyncPartDetails.aspx.designer.cs">
+      <DependentUpon>SyncPartDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SyncPurchaseDetails.aspx.cs">
+      <DependentUpon>SyncPurchaseDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SyncPurchaseDetails.aspx.designer.cs">
+      <DependentUpon>SyncPurchaseDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SyncStatusAPI.aspx.cs">
+      <DependentUpon>SyncStatusAPI.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SyncStatusAPI.aspx.designer.cs">
+      <DependentUpon>SyncStatusAPI.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TCRNoAPI.aspx.cs">
+      <DependentUpon>TCRNoAPI.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TCRNoAPI.aspx.designer.cs">
+      <DependentUpon>TCRNoAPI.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TCRTaxAPI.aspx.cs">
+      <DependentUpon>TCRTaxAPI.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TCRTaxAPI.aspx.designer.cs">
+      <DependentUpon>TCRTaxAPI.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Logs\" />
+    <Folder Include="XMLFiles\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="packages.config" />
+    <None Include="Properties\PublishProfiles\LGAMCTCR_06072015.pubxml" />
+    <Content Include="SynchronizationAPI.aspx.cs_Old" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>False</UseIIS>
+          <AutoAssignPort>False</AutoAssignPort>
+          <DevelopmentServerPort>2364</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>
+          </IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

@@ -1,0 +1,7 @@
+
+Data:-------Validate Login--------
+ORA-03113: end-of-file on communication channel
+Process ID: 2216
+Session ID: 10 Serial number: 32202
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.ValidateLogin(String LoginId, String Password) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\ServiceMethod\ServiceLGTCRDetail.cs:line 1174

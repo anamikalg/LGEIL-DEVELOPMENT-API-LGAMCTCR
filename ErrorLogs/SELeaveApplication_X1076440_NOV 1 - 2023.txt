@@ -1,0 +1,21 @@
+
+Data:-------SELeaveApplication--------
+The ConnectionString property has not been initialized.
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Data:-------SELeaveApplication--------
+The ConnectionString property has not been initialized.
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Data:-------SELeaveApplication--------
+The ConnectionString property has not been initialized.
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Data:-------SELeaveApplication--------
+The ConnectionString property has not been initialized.
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Data:-------SELeaveApplication--------
+The ConnectionString property has not been initialized.
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR

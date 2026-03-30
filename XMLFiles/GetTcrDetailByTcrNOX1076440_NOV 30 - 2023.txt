@@ -1,0 +1,9 @@
+
+Data:-------LG_TCR_DETAIL--------
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.GetTcrDetailByTcrNO(TCRInputParam InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\ServiceMethod\ServiceLGTCRDetail.cs:line 131
+Data:-------LG_TCR_DETAIL--------
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.GetTcrDetailByTcrNO(TCRInputParam InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\ServiceMethod\ServiceLGTCRDetail.cs:line 131

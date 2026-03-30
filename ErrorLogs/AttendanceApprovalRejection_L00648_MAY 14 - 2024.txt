@@ -1,0 +1,8 @@
+
+Service:-------AttendanceApprovalRejection--------
+String reference not set to an instance of a String.
+Parameter name: s__mscorlib_   at System.Text.Encoding.GetBytes(String s)
+   at LG_CustomerModel.ServiceManagementModel.CryptLib.encryptDecrypt(String _inputText, String _encryptionKey, EncryptMode _mode, String _initVector) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\Amc_Korea_Live\Model\CryptLib.cs:line 90
+   at LG_CustomerModel.ServiceManagementModel.CryptLib.decrypt(String _encryptedText, String _key, String _initVector) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\Amc_Korea_Live\Model\CryptLib.cs:line 153
+   at LGAMCTCR.ServiceMethod.CommonMethod.DcriptLoginid(String loginid, String CHAIR) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\Amc_Korea_Live\ServiceMethod\CommonMethod.cs:line 250
+   at LGAMCTCR.Service.LGService.AttendanceApprovalRejection(AttendanceApprovalManagerListParam InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\Amc_Korea_Live\Service\LGService.asmx.cs:line 2036

@@ -1,0 +1,15 @@
+
+Data:-------ValidateCustomerPincode--------
+ORA-06550: line 1, column 7:
+PLS-00905: object LGEIND.AMCTCR_VALIDATION_PINCODE is invalid
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.ValidateCustomerPincode(PincodeValidation InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\ServiceMethod\ServiceLGTCRDetail.cs:line 2479
+Data:-------ValidateCustomerPincode--------
+ORA-06550: line 1, column 7:
+PLS-00905: object LGEIND.AMCTCR_VALIDATION_PINCODE is invalid
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.ValidateCustomerPincode(PincodeValidation InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\ServiceMethod\ServiceLGTCRDetail.cs:line 2479

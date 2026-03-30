@@ -1,0 +1,121 @@
+
+Error:-
+ORA-03135: connection lost contact
+Process ID: 5736
+Session ID: 149 Serial number: 21050
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-03135: connection lost contact
+Process ID: 1692
+Session ID: 275 Serial number: 33844
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-03113: end-of-file on communication channel
+Process ID: 5840
+Session ID: 400 Serial number: 21227
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-03113: end-of-file on communication channel
+Process ID: 2612
+Session ID: 265 Serial number: 46419
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-03113: end-of-file on communication channel
+Process ID: 7384
+Session ID: 420 Serial number: 60336
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR

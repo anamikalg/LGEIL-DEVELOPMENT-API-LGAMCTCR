@@ -1,0 +1,106 @@
+
+Data:-------UpdateAMC--------
+ORA-06550: line 1, column 7:
+PLS-00306: wrong number or types of arguments in call to 'USER_GPS_LOCATION_PROC'
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.SaveUserGPS(UserGPSModel InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\ServiceMethod\ServiceLGTCRDetail.cs:line 3565
+Data:-------UpdateAMC--------
+ORA-06550: line 1, column 7:
+PLS-00306: wrong number or types of arguments in call to 'USER_GPS_LOCATION_PROC'
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.SaveUserGPS(UserGPSModel InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\ServiceMethod\ServiceLGTCRDetail.cs:line 3565
+Data:-------UpdateAMC--------
+ORA-06550: line 1, column 7:
+PLS-00306: wrong number or types of arguments in call to 'USER_GPS_LOCATION_PROC'
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.SaveUserGPS(UserGPSModel InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\ServiceMethod\ServiceLGTCRDetail.cs:line 3565
+Data:-------UpdateAMC--------
+ORA-06550: line 1, column 7:
+PLS-00306: wrong number or types of arguments in call to 'USER_GPS_LOCATION_PROC'
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.SaveUserGPS(UserGPSModel InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\ServiceMethod\ServiceLGTCRDetail.cs:line 3565
+Data:-------UpdateAMC--------
+ORA-06550: line 1, column 7:
+PLS-00306: wrong number or types of arguments in call to 'USER_GPS_LOCATION_PROC'
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.SaveUserGPS(UserGPSModel InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\ServiceMethod\ServiceLGTCRDetail.cs:line 3565
+Data:-------UpdateAMC--------
+ORA-06550: line 1, column 7:
+PLS-00306: wrong number or types of arguments in call to 'USER_GPS_LOCATION_PROC'
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.SaveUserGPS(UserGPSModel InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\ServiceMethod\ServiceLGTCRDetail.cs:line 3565
+Data:-------UpdateAMC--------
+ORA-06550: line 1, column 7:
+PLS-00306: wrong number or types of arguments in call to 'USER_GPS_LOCATION_PROC'
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.SaveUserGPS(UserGPSModel InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\ServiceMethod\ServiceLGTCRDetail.cs:line 3565
+Data:-------UpdateAMC--------
+ORA-06550: line 1, column 7:
+PLS-00306: wrong number or types of arguments in call to 'USER_GPS_LOCATION_PROC'
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.SaveUserGPS(UserGPSModel InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\ServiceMethod\ServiceLGTCRDetail.cs:line 3565
+Data:-------UpdateAMC--------
+ORA-06550: line 1, column 7:
+PLS-00306: wrong number or types of arguments in call to 'USER_GPS_LOCATION_PROC'
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.SaveUserGPS(UserGPSModel InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\ServiceMethod\ServiceLGTCRDetail.cs:line 3565
+Data:-------UpdateAMC--------
+ORA-06550: line 1, column 7:
+PLS-00306: wrong number or types of arguments in call to 'USER_GPS_LOCATION_PROC'
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.SaveUserGPS(UserGPSModel InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\ServiceMethod\ServiceLGTCRDetail.cs:line 3565
+Data:-------UpdateAMC--------
+ORA-06550: line 1, column 7:
+PLS-00306: wrong number or types of arguments in call to 'USER_GPS_LOCATION_PROC'
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.SaveUserGPS(UserGPSModel InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\ServiceMethod\ServiceLGTCRDetail.cs:line 3565
+Data:-------UpdateAMC--------
+ORA-06550: line 1, column 7:
+PLS-00306: wrong number or types of arguments in call to 'USER_GPS_LOCATION_PROC'
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.SaveUserGPS(UserGPSModel InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\ServiceMethod\ServiceLGTCRDetail.cs:line 3565
+Data:-------UpdateAMC--------
+ORA-06550: line 1, column 7:
+PLS-00306: wrong number or types of arguments in call to 'USER_GPS_LOCATION_PROC'
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.SaveUserGPS(UserGPSModel InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\ServiceMethod\ServiceLGTCRDetail.cs:line 3565
+Data:-------UpdateAMC--------
+ORA-06550: line 1, column 7:
+PLS-00306: wrong number or types of arguments in call to 'USER_GPS_LOCATION_PROC'
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.SaveUserGPS(UserGPSModel InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\ServiceMethod\ServiceLGTCRDetail.cs:line 3565
+Data:-------UpdateAMC--------
+ORA-06550: line 1, column 7:
+PLS-00306: wrong number or types of arguments in call to 'USER_GPS_LOCATION_PROC'
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString)
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.SaveUserGPS(UserGPSModel InputParam)

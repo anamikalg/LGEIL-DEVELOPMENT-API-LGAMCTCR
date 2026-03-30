@@ -1,0 +1,29 @@
+
+Data:-------SubmitMnuApproval--------
+ORA-01008: not all variables bound
+__System.Data.OracleClient_   at System.Data.OracleClient.OracleConnection.CheckError(OciErrorHandle errorHandle, Int32 rc)
+   at System.Data.OracleClient.OracleCommand.Execute(OciStatementHandle statementHandle, CommandBehavior behavior, Boolean needRowid, OciRowidDescriptor& rowidDescriptor, ArrayList& resultParameterOrdinals)
+   at System.Data.OracleClient.OracleCommand.ExecuteNonQueryInternal(Boolean needRowid, OciRowidDescriptor& rowidDescriptor)
+   at System.Data.OracleClient.OracleCommand.ExecuteNonQuery()
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.SubmitMNUApproval(LGTCRApproval InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\ServiceMethod\ServiceLGTCRDetail.cs:line 3527
+Data:-------SubmitMnuApproval--------
+ORA-01008: not all variables bound
+__System.Data.OracleClient_   at System.Data.OracleClient.OracleConnection.CheckError(OciErrorHandle errorHandle, Int32 rc)
+   at System.Data.OracleClient.OracleCommand.Execute(OciStatementHandle statementHandle, CommandBehavior behavior, Boolean needRowid, OciRowidDescriptor& rowidDescriptor, ArrayList& resultParameterOrdinals)
+   at System.Data.OracleClient.OracleCommand.ExecuteNonQueryInternal(Boolean needRowid, OciRowidDescriptor& rowidDescriptor)
+   at System.Data.OracleClient.OracleCommand.ExecuteNonQuery()
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.SubmitMNUApproval(LGTCRApproval InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\ServiceMethod\ServiceLGTCRDetail.cs:line 3527
+Data:-------SubmitMnuApproval--------
+ORA-01008: not all variables bound
+__System.Data.OracleClient_   at System.Data.OracleClient.OracleConnection.CheckError(OciErrorHandle errorHandle, Int32 rc)
+   at System.Data.OracleClient.OracleCommand.Execute(OciStatementHandle statementHandle, CommandBehavior behavior, Boolean needRowid, OciRowidDescriptor& rowidDescriptor, ArrayList& resultParameterOrdinals)
+   at System.Data.OracleClient.OracleCommand.ExecuteNonQueryInternal(Boolean needRowid, OciRowidDescriptor& rowidDescriptor)
+   at System.Data.OracleClient.OracleCommand.ExecuteNonQuery()
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.SubmitMNUApproval(LGTCRApproval InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\ServiceMethod\ServiceLGTCRDetail.cs:line 3527
+Data:-------SubmitMnuApproval--------
+ORA-01008: not all variables bound
+__System.Data.OracleClient_   at System.Data.OracleClient.OracleConnection.CheckError(OciErrorHandle errorHandle, Int32 rc)
+   at System.Data.OracleClient.OracleCommand.Execute(OciStatementHandle statementHandle, CommandBehavior behavior, Boolean needRowid, OciRowidDescriptor& rowidDescriptor, ArrayList& resultParameterOrdinals)
+   at System.Data.OracleClient.OracleCommand.ExecuteNonQueryInternal(Boolean needRowid, OciRowidDescriptor& rowidDescriptor)
+   at System.Data.OracleClient.OracleCommand.ExecuteNonQuery()
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.SubmitMNUApproval(LGTCRApproval InputParam)

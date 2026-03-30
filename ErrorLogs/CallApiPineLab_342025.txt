@@ -1,0 +1,15 @@
+
+CallApiPineLab :-
+The underlying connection was closed: An unexpected error occurred on a send.------Byte[] UploadDataInternal(System.Uri, System.String, Byte[], System.Net.WebRequest ByRef)----------------------System
+CallApiPineLab :-
+The underlying connection was closed: An unexpected error occurred on a send.------Byte[] UploadDataInternal(System.Uri, System.String, Byte[], System.Net.WebRequest ByRef)----------------------System
+CallApiPineLab :-
+The remote server returned an error: (404) Not Found.------Byte[] UploadDataInternal(System.Uri, System.String, Byte[], System.Net.WebRequest ByRef)----------------------System
+CallApiPineLab :-
+The remote server returned an error: (404) Not Found.------Byte[] UploadDataInternal(System.Uri, System.String, Byte[], System.Net.WebRequest ByRef)----------------------System
+CallApiPineLab :-
+The remote server returned an error: (404) Not Found.------Byte[] UploadDataInternal(System.Uri, System.String, Byte[], System.Net.WebRequest ByRef)----------------------System
+CallApiPineLab :-
+Unable to connect to the remote server------Byte[] UploadDataInternal(System.Uri, System.String, Byte[], System.Net.WebRequest ByRef)----------------------System
+CallApiPineLab :-
+Unable to connect to the remote server------Byte[] UploadDataInternal(System.Uri, System.String, Byte[], System.Net.WebRequest ByRef)----------------------System

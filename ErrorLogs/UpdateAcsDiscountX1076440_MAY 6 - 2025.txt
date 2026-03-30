@@ -1,0 +1,10 @@
+
+Data:-------UpdateAMC--------
+There is no row at position 0.__System.Data_   at System.Data.RBTree`1.GetNodeByIndex(Int32 userIndex)
+   at System.Data.RBTree`1.get_Item(Int32 index)
+   at System.Data.DataRowCollection.get_Item(Int32 index)
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.UpdateAcsDiscount(LGTCRDiscUpdateParam InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\Amc_Korea_Live\ServiceMethod\ServiceLGTCRDetail.cs:line 2696
+Data:-------UpdateAMC--------
+ORA-01465: invalid hex number
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\Amc_Korea_Live\DataClass.cs:line 157
+   at LGAMCTCR.ServiceMethod.ServiceLGTCRDetail.UpdateAcsDiscount(LGTCRDiscUpdateParam InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\Amc_Korea_Live\ServiceMethod\ServiceLGTCRDetail.cs:line 2692

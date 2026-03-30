@@ -1,0 +1,9 @@
+
+CallApiPineLab :-
+The underlying connection was closed: An unexpected error occurred on a send.------Byte[] UploadDataInternal(System.Uri, System.String, Byte[], System.Net.WebRequest ByRef)----------------------System
+CallApiPineLab :-
+The underlying connection was closed: An unexpected error occurred on a send.------Byte[] UploadDataInternal(System.Uri, System.String, Byte[], System.Net.WebRequest ByRef)----------------------System
+CallApiPineLab :-
+The underlying connection was closed: An unexpected error occurred on a send.------Byte[] UploadDataInternal(System.Uri, System.String, Byte[], System.Net.WebRequest ByRef)----------------------System
+CallApiPineLab :-
+The operation has timed out------Byte[] UploadDataInternal(System.Uri, System.String, Byte[], System.Net.WebRequest ByRef)----------------------System

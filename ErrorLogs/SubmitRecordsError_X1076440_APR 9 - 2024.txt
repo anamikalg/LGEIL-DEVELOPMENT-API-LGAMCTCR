@@ -1,0 +1,7 @@
+
+Error(ProcessTCR) : ORA-03135: connection lost contact
+Process ID: 27168
+Session ID: 628 Serial number: 27791
+
+Error(ProcessTCR) : Failure sending mail.
+Error(ProcessTCR) : Failure sending mail.

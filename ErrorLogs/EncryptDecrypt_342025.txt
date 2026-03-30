@@ -1,0 +1,26 @@
+
+Error:-
+ORA-03135: connection lost contact
+Process ID: 23032
+Session ID: 171 Serial number: 57059
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-03135: connection lost contact
+Process ID: 15636
+Session ID: 20 Serial number: 7790
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Reponse:-
+AF453263DCA675B4137DFC6015AC2D3D
+Error:-
+ORA-03135: connection lost contact
+Process ID: 4720
+Session ID: 193 Serial number: 45191
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Reponse:-
+AF453263DCA675B4137DFC6015AC2D3D

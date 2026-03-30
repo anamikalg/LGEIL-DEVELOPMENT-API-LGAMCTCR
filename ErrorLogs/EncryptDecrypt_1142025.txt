@@ -1,0 +1,18 @@
+
+Reponse:-
+AF453263DCA675B4137DFC6015AC2D3D
+Reponse:-
+AF453263DCA675B4137DFC6015AC2D3D
+Reponse:-
+AF453263DCA675B4137DFC6015AC2D3D
+Reponse:-
+AF453263DCA675B4137DFC6015AC2D3D
+Reponse:-
+AF453263DCA675B4137DFC6015AC2D3D
+Error:-
+ORA-03135: connection lost contact
+Process ID: 14068
+Session ID: 829 Serial number: 31059
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR

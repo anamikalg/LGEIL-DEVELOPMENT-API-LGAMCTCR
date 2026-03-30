@@ -1,0 +1,6 @@
+
+Service:-------GetSEAttendanceList--------Object reference not set to an instance of an object.__LGAMCTCR_   at LGAMCTCR.Service.LGService.UploadMissingSrNo(UploadMissingSrNoModel InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\Service\LGService.asmx.cs:line 2915
+Service:-------GetSEAttendanceList--------Object reference not set to an instance of an object.__LGAMCTCR_   at LGAMCTCR.Service.LGService.UploadMissingSrNo(UploadMissingSrNoModel InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\Service\LGService.asmx.cs:line 2915
+Service:-------GetSEAttendanceList--------Object reference not set to an instance of an object.__LGAMCTCR_   at LGAMCTCR.Service.LGService.UploadMissingSrNo(UploadMissingSrNoModel InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\Service\LGService.asmx.cs:line 2915
+Service:-------GetSEAttendanceList--------Object reference not set to an instance of an object.__LGAMCTCR_   at LGAMCTCR.Service.LGService.UploadMissingSrNo(UploadMissingSrNoModel InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\Service\LGService.asmx.cs:line 2915
+Service:-------GetSEAttendanceList--------Object reference not set to an instance of an object.__LGAMCTCR_   at LGAMCTCR.Service.LGService.UploadMissingSrNo(UploadMissingSrNoModel InputParam) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\AMC\Service\LGService.asmx.cs:line 2915

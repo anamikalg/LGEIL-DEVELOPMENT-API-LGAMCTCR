@@ -1,0 +1,11 @@
+
+Error(ProcessTCR) : Column 'TCRNo' does not belong to table TCRUpdates.
+Error(ProcessTCR) : Column 'TCRNo' does not belong to table TCRUpdates.
+Error(ProcessTCR) : Column 'TCRNo' does not belong to table TCRUpdates.
+Error(ProcessTCR) : Column 'TCRNo' does not belong to table TCRUpdates.
+Error(ProcessTCR) : Column 'TCRNo' does not belong to table TCRUpdates.
+Error(ProcessTCR) : ORA-00904: "TCRNO": invalid identifier
+
+Error(ProcessTCR) : ORA-00904: "TCRNO": invalid identifier
+
+Error(ProcessTCR) : ORA-00904: "TCRNO": invalid identifier

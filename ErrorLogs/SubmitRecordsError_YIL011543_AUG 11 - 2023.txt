@@ -1,0 +1,55 @@
+
+Error(ProcessTCR) : The 'TCRUpdates' start tag on line 1 does not match the end tag of 'GAS_DISC_ID'. Line 1, position 2268.
+Error(ProcessTCR) : The 'TCRUpdates' start tag on line 1 does not match the end tag of 'GAS_DISC_ID'. Line 1, position 2268.
+Error(ProcessTCR) : The 'TCRUpdates' start tag on line 1 does not match the end tag of 'GAS_DISC_ID'. Line 1, position 2268.
+Error(ProcessTCR) : The 'TCRUpdates' start tag on line 1 does not match the end tag of 'GAS_DISC_ID'. Line 1, position 2268.
+Error(ProcessTCR) : The 'TCRUpdates' start tag on line 1 does not match the end tag of 'GAS_DISC_ID'. Line 1, position 2268.
+Error(ProcessTCR) : The 'TCRUpdates' start tag on line 1 does not match the end tag of 'GAS_DISC_ID'. Line 1, position 2268.
+Error(ProcessTCR) : The 'TCRUpdates' start tag on line 1 does not match the end tag of 'GAS_DISC_ID'. Line 1, position 2268.
+Error(ProcessTCR) : The 'TCRUpdates' start tag on line 1 does not match the end tag of 'GAS_DISC_ID'. Line 1, position 2268.
+Error(ProcessTCR) : Column 'TCRNo' does not belong to table TCRUpdates.
+Error(ProcessTCR) : Column 'TCRNo' does not belong to table TCRUpdates.
+Error(ProcessTCR.cmdProcCall) : ORA-32795: cannot insert into a generated always identity column
+ORA-06512: at "LGEIND.LGCA_HDFC_REQ_PAY_PROC", line 25
+ORA-06512: at line 1
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\PMS GIT\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.AccessoriesRecord.ProcessTCR(String XmlData) in D:\PMS GIT\LG_Apps_api\AMC\AccessoriesRecord.aspx.cs:line 754
+Error(ProcessTCR.cmdProcCall) : ORA-32795: cannot insert into a generated always identity column
+ORA-06512: at "LGEIND.LGCA_HDFC_REQ_PAY_PROC", line 25
+ORA-06512: at line 1
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\PMS GIT\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.AccessoriesRecord.ProcessTCR(String XmlData) in D:\PMS GIT\LG_Apps_api\AMC\AccessoriesRecord.aspx.cs:line 756
+Error(ProcessTCR.cmdProcCall) : ORA-32795: cannot insert into a generated always identity column
+ORA-06512: at "LGEIND.LGCA_HDFC_REQ_PAY_PROC", line 25
+ORA-06512: at line 1
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\PMS GIT\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.AccessoriesRecord.ProcessTCR(String XmlData) in D:\PMS GIT\LG_Apps_api\AMC\AccessoriesRecord.aspx.cs:line 756
+Error(ProcessTCR.cmdProcCall) : ORA-32795: cannot insert into a generated always identity column
+ORA-06512: at "LGEIND.LGCA_HDFC_REQ_PAY_PROC", line 25
+ORA-06512: at line 1
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\PMS GIT\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.AccessoriesRecord.ProcessTCR(String XmlData) in D:\PMS GIT\LG_Apps_api\AMC\AccessoriesRecord.aspx.cs:line 756
+Error(ProcessTCR) : Cannot add a nested relation or an element column to a table containing a SimpleContent column.
+Error(ProcessTCR) : Cannot add a nested relation or an element column to a table containing a SimpleContent column.
+Error(ProcessTCR) : Cannot add a nested relation or an element column to a table containing a SimpleContent column.
+Error(ProcessTCR) : Cannot add a nested relation or an element column to a table containing a SimpleContent column.
+Error(ProcessTCR) : Cannot add a nested relation or an element column to a table containing a SimpleContent column.
+Error(ProcessTCR) : Cannot add a nested relation or an element column to a table containing a SimpleContent column.
+Error(ProcessTCR.cmdProcCall) : ORA-32795: cannot insert into a generated always identity column
+ORA-06512: at "LGEIND.LGCA_HDFC_REQ_PAY_PROC", line 25
+ORA-06512: at line 1
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\PMS GIT\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.AccessoriesRecord.ProcessTCR(String XmlData) in D:\PMS GIT\LG_Apps_api\AMC\AccessoriesRecord.aspx.cs:line 756
+Error(ProcessTCR) : Unexpected XML declaration. The XML declaration must be the first node in the document, and no white space characters are allowed to appear before it. Line 2, position 5.
+Error(ProcessTCR.cmdProcCall) : ORA-32795: cannot insert into a generated always identity column
+ORA-06512: at "LGEIND.LGCA_HDFC_REQ_PAY_PROC", line 25
+ORA-06512: at line 1
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\PMS GIT\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.AccessoriesRecord.ProcessTCR(String XmlData) in D:\PMS GIT\LG_Apps_api\AMC\AccessoriesRecord.aspx.cs:line 756
+Error(ProcessTCR) : Cannot add a nested relation or an element column to a table containing a SimpleContent column.
+Error(ProcessTCR.cmdProcCall) : ORA-32795: cannot insert into a generated always identity column
+ORA-06512: at "LGEIND.LGCA_HDFC_REQ_PAY_PROC", line 25
+ORA-06512: at line 1
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\PMS GIT\LG_Apps_api\AMC\DataClass.cs:line 157
+   at LGAMCTCR.AccessoriesRecord.ProcessTCR(String XmlData) in D:\PMS GIT\LG_Apps_api\AMC\AccessoriesRecord.aspx.cs:line 756
+Error(ProcessTCR) : Cannot add a nested relation or an element column to a table containing a SimpleContent column.

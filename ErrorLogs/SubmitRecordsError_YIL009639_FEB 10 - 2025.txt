@@ -1,0 +1,7 @@
+
+Error(ProcessTCR.Exception) : ORA-06550: line 1, column 7:
+PLS-00905: object LGEIND.LGCA_HDFC_REQ_PAY_PROC is invalid
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+__LGAMCTCR_   at LGAMCTCR.DataClass.GetDataTable(OracleCommand strCommand, String ConnString) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\Amc_Korea_Live\DataClass.cs:line 157
+   at LGAMCTCR.SubmitRecords.ProcessAMC(String XmlData) in D:\Debugbook\LG\API\APP_API\LG_Apps_api\Amc_Korea_Live\SubmitRecords.aspx.cs:line 730

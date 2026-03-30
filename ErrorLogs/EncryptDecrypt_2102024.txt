@@ -1,0 +1,33 @@
+
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-04063: package body "LGEIND.P_ENCRYPT" has errors
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-03135: connection lost contact
+Process ID: 14628
+Session ID: 23 Serial number: 34178
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR

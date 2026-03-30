@@ -1,0 +1,31 @@
+
+Reponse:-
+9369E107A9C15429146E470C8372F817
+Reponse:-
+9369E107A9C15429146E470C8372F817
+Reponse:-
+9369E107A9C15429146E470C8372F817
+Reponse:-
+9369E107A9C15429146E470C8372F817
+Error:-
+ORA-03113: end-of-file on communication channel
+Process ID: 12748
+Session ID: 176 Serial number: 1570
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Error:-
+ORA-03113: end-of-file on communication channel
+Process ID: 18356
+Session ID: 12 Serial number: 54228
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Reponse:-
+9369E107A9C15429146E470C8372F817
+Reponse:-
+9369E107A9C15429146E470C8372F817
+Reponse:-
+9369E107A9C15429146E470C8372F817
+Reponse:-
+9369E107A9C15429146E470C8372F817

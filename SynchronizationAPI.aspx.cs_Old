@@ -1,0 +1,605 @@
+﻿using System;
+using System.Collections;
+using System.Configuration;
+using System.Data;
+using System.Linq;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.HtmlControls;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Xml.Linq;
+using System.Data.OracleClient;
+using System.Text;
+using System.Web.Configuration;
+using System.IO;
+
+namespace LGAMCTCR
+{
+    public partial class SynchronizationAPI : System.Web.UI.Page
+    {
+        String LoginId;
+        String Password;
+
+        String MOBILENUMBER;
+        String EMPLOYEENAME;
+        String GERP_SHIPTO_CODE;
+        String BRANCH;
+        String ImagePostUrl;
+        String g_XMLMessageResponse;
+        Int32 IsNew = 1;
+
+        String MESSAGE;
+        String DASHBOARD;
+
+        OracleConnection conn;
+
+        String LastSyncDateString;
+
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            try
+            {
+                ImagePostUrl = ConfigurationManager.AppSettings["IMAGEPOSTURL"];
+                string ConnectionString = ConfigurationManager.AppSettings["ConnectionString"];
+                conn = new OracleConnection(ConnectionString);
+
+                if (conn.State != ConnectionState.Open)
+                    conn.Open();
+            }
+            catch (Exception ex)
+            {
+                Response.Write("<ERROR>Error in creating connection.</ERROR>");
+                return;
+            }
+
+            try
+            {
+                if (Request.QueryString["LoginId"] != null)
+                    LoginId = Request.QueryString["LoginId"];
+                else
+                {
+                    Response.Write("<ERROR>Parameter \"Loginid\" is missing.</ERROR>");
+                    return;
+                }
+
+                if (Request.QueryString["Password"] != null)
+                    Password = Request.QueryString["Password"];
+                else
+                {
+                    Response.Write("<ERROR>Parameter \"Password\" is missing.</ERROR>");
+                    return;
+                }
+
+                if (Request.QueryString["IsNew"] != null)
+                    IsNew = Convert.ToInt16(Request.QueryString["IsNew"].ToString());
+                //else
+                //{
+                //    Response.Write("<ERROR>Parameter \"IsNew\" is missing.</ERROR>");
+                //    return;
+                //}
+                //if (Request.QueryString["HLPNumber"] != null)
+                //    HLPNumber = Int32.Parse(Request.QueryString["HLPNumber"].ToString());
+                //else
+                //{
+                //    Response.Write("<ERROR>Parameter \"HLPNumber\" is missing.</ERROR>");
+                //    return;
+                //}
+                try
+                {
+                    File.AppendAllText(Server.MapPath("~/XMLFiles/Submit_" + LoginId + ".txt"), "\nRequest : " + Request.QueryString.ToString());
+                }
+                catch { }
+
+                bool valid = ValidateLogin(LoginId, Password, conn);
+
+                if (!valid)
+                    Response.Write("<ERROR>Invalid username and/or password. Please enter again.</ERROR>");
+                else
+                {
+                    String XMLDATA = GenerateXMLResponse(conn);
+                    Response.Write(XMLDATA);
+                }
+            }
+            catch (Exception ex)
+            {
+                Response.Write("Error in page load : " + ex.Message); ;
+            }
+            finally
+            {
+                conn.Close();
+                conn.Dispose();
+            }
+        }
+
+        bool ValidateLogin(String LoginId, String Password, OracleConnection Conn)
+        {
+            try
+            {
+                //OracleCommand command1 = new OracleCommand();
+
+                //command1.Parameters.AddWithValue(":LOGINID", OracleType.VarChar).Value = LoginId.ToUpper();
+                //command1.Parameters.AddWithValue(":PASSWORD", OracleType.VarChar).Value = Password.ToUpper();
+                //command1.CommandText = "Select * From LG_AMC_UPDATEDPASSWORD Where Upper(LOGINID) = :LOGINID and Upper(NEWPASSWORD) = :PASSWORD";
+
+                //DataTable table1 = DataClass.GetData(command1, Conn);
+
+                //if (table1.Rows.Count > 0)
+                //{
+                //    return true;
+                //}
+                //else
+                //{
+                OracleCommand command = new OracleCommand();
+
+                command.Parameters.AddWithValue(":LOGINID", OracleType.VarChar).Value = LoginId.ToUpper();
+                command.Parameters.AddWithValue(":PASSWORD", OracleType.VarChar).Value = Password.ToUpper();
+                command.CommandText = "Select * From csnet_mobile_user_master_v Where Upper(EMPLOYEE_NO) = :LOGINID and Upper(PASSWORD) = :PASSWORD and Upper(DELETE_FLAG)='F' and Upper(DISABLE_FLAG)='F'";
+
+                DataTable table = DataClass.GetData(command, Conn);
+
+                if (table.Rows.Count > 0)
+                    return true;
+                else
+                    return false;
+                //}
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        String GenerateXMLResponse(OracleConnection Connection)
+        {
+            String UserDetail = getUserDetail(LoginId, Connection);
+            GetDashBoardMessageInfo(Connection, LoginId);
+
+            DataTable ProductListTable = new DataTable();
+            DataTable ModelListTable = new DataTable();
+
+            OracleCommand CommandProductList = new OracleCommand();
+            OracleCommand CommandModelList = new OracleCommand();
+
+            //CommandProductList.CommandText = @"select distinct PRODUCT1_CODE,MODEL_DESC from CSNET_MOBILE_AMC_MODEL_MST_V order by MODEL_DESC";
+            CommandProductList.CommandText = "select PRODUCT_CODE,PRODUCT_DESC,'AMC' as \"PROCESS\" from csnet_mobile_amc_prd_cd_mst_v where AMC_FLAG='Y' " +
+                                       "union select PRODUCT_CODE,PRODUCT_DESC,'TCR' as \"PROCESS\" from csnet_mobile_amc_prd_cd_mst_v where TCR_FLAG='Y'";
+
+            ProductListTable = DataClass.GetData(CommandProductList, Connection);
+
+            //CommandModelList.CommandText = @"select CMAMMV.MODEL_CODE,CMAMMV.PRODUCT1_CODE,CMAMMV.SERVICE_TECHNICAL_GRADE_CODE 
+            //from CSNET_MOBILE_AMC_MODEL_MST_V CMAMMV inner join CSNET_MOBILE_AMC_PRICE_MST_V CMAPMV on CMAMMV.PRODUCT3_CODE=CMAPMV.PRODUCT_CODE 
+            //and CMAMMV.SERVICE_TECHNICAL_GRADE_CODE=CMAPMV.TEHNICAL_GRADE where UPPER(CMAMMV.STATUS_CODE)='ACTIVE' and UPPER(CMAPMV.ENABLED_FLAG)='Y' 
+            //ORDER BY CMAMMV.PRODUCT1_CODE,CMAMMV.MODEL_CODE";
+
+            if (IsNew == 1)
+            {
+                CommandModelList.CommandText = @"select CMATMV.MODEL_CODE,CMATMV.PRODUCT1_CODE,CMATMV.SERVICE_TECHNICAL_GRADE_CODE,
+(case CMATMV.AMC_TCR_FLAG when '1' then 'AMC' when '2' then 'TCR' when '3' then 'BOTH' end) as PROCESS 
+from CSNET_MOBILE_TCR_MST_V CMATMV where UPPER(CMATMV.STATUS_CODE)='ACTIVE' ORDER BY CMATMV.AMC_TCR_FLAG,CMATMV.PRODUCT1_CODE,CMATMV.MODEL_CODE";
+            }
+            else if (IsNew == 0 && !SyncStatus(Connection))
+            {
+                CommandModelList.CommandText = @"select CMATMV.MODEL_CODE,CMATMV.PRODUCT1_CODE,CMATMV.SERVICE_TECHNICAL_GRADE_CODE,
+(case CMATMV.AMC_TCR_FLAG when '1' then 'AMC' when '2' then 'TCR' when '3' then 'BOTH' end) as PROCESS 
+from CSNET_MOBILE_TCR_MST_V CMATMV where UPPER(CMATMV.STATUS_CODE)='ACTIVE' ORDER BY CMATMV.AMC_TCR_FLAG,CMATMV.PRODUCT1_CODE,CMATMV.MODEL_CODE";
+            }
+            else
+            {
+                string SyncDate = (Convert.ToDateTime(LastSyncDateString)).ToString("yyyy-MM-dd HH:mm:ss");
+                string CurrentDate = DateTime.UtcNow.AddMinutes(330).ToString("yyyy-MM-dd HH:mm:ss");
+
+                CommandModelList.CommandText = @"select CMATMV.MODEL_CODE,CMATMV.PRODUCT1_CODE,CMATMV.SERVICE_TECHNICAL_GRADE_CODE,
+(case CMATMV.AMC_TCR_FLAG when '1' then 'AMC' when '2' then 'TCR' when '3' then 'BOTH' end) as PROCESS 
+from CSNET_MOBILE_TCR_MST_V CMATMV where UPPER(CMATMV.STATUS_CODE)='ACTIVE' " +
+"and (CMATMV.CREATION_DATE between to_date('" + SyncDate + "', 'yyyy-mm-dd hh24:mi:ss') and to_date('" + CurrentDate + "', 'yyyy-mm-dd hh24:mi:ss') " +
+"OR CMATMV.LAST_UPDATE_DATE between to_date('" + SyncDate + "', 'yyyy-mm-dd hh24:mi:ss') and to_date('" + CurrentDate + "', 'yyyy-mm-dd hh24:mi:ss')) " +
+"ORDER BY CMATMV.AMC_TCR_FLAG,CMATMV.PRODUCT1_CODE,CMATMV.MODEL_CODE";
+            }
+
+            ModelListTable = DataClass.GetData(CommandModelList, Connection);
+
+            //DataTable TCRProductListTable = new DataTable();
+            //DataTable TCRModelListTable = new DataTable();
+
+            //OracleCommand CommandTCRProductList = new OracleCommand();
+            //OracleCommand CommandTCRModelList = new OracleCommand();
+
+            //CommandTCRProductList.CommandText = @"select distinct PRODUCT1_CODE,PRODUCT1_CODE_DESC from CSNET_MOBILE_TCR_MST_V where UPPER(STATUS_CODE)='ACTIVE' order by PRODUCT1_CODE";
+            //TCRProductListTable = DataClass.GetData(CommandTCRProductList, Connection);
+
+            //CommandTCRModelList.CommandText = @"select MODEL_CODE,MODEL_DESC,PRODUCT1_CODE from CSNET_MOBILE_TCR_MST_V where UPPER(STATUS_CODE)='ACTIVE' 
+            //ORDER BY PRODUCT1_CODE,MODEL_CODE,MODEL_DESC";
+            //TCRModelListTable = DataClass.GetData(CommandTCRModelList, Connection);
+
+            DataTable ProductCheckListData = new DataTable();
+            OracleCommand cmdProductCheckListData = new OracleCommand(@"select distinct t.PRODUCT,t.CHECKLIST from csnet_mobile_amc_engg_chklst_v 
+t order by t.PRODUCT,t.CHECKLIST");
+            ProductCheckListData = DataClass.GetData(cmdProductCheckListData, Connection);
+
+            DataTable BankData = new DataTable();
+            OracleCommand cmdBankData = new OracleCommand(@"select BANK_NAME from csnet_mobile_banklist_tb_v where UPPER(ACTIVE)='Y' order by BANK_NAME");
+            BankData = DataClass.GetData(cmdBankData, Connection);
+
+            DataTable TCRTaxData = new DataTable();
+            OracleCommand cmdTCRTax = new OracleCommand(@"select t.TAX_RATE from csnet_mobile_amc_tax_rt_v t where UPPER(t.TAX_TYPE)=UPPER('TCR_TAX')");
+            TCRTaxData = DataClass.GetData(cmdTCRTax, Connection);
+
+            StringBuilder sb = new StringBuilder();
+            sb.Append("<?xml version=\"1.0\"?>");
+            sb.Append("<SyncData>");
+
+            sb.Append("<Data Name=\"AuthenticationResponse\">");
+            sb.Append(EscapeXmlReservedChar(GetAuthenticationXML(Connection, true, UserDetail)));
+            sb.Append("</Data>");
+
+            sb.Append("<Data Name=\"ModelData\">");
+            //sb.Append(EscapeXmlReservedChar(GetModelListXML(ModelListTable)));
+            sb.Append(EscapeXmlReservedChar(GetProductModelListXML(ModelListTable)));
+            sb.Append("</Data>");
+
+            //sb.Append("<Data Name=\"ProductData\">");
+            //sb.Append(EscapeXmlReservedChar(GetProductListXML(ProductListTable)));
+            //sb.Append("</Data>");
+
+            sb.Append("<Data Name=\"ProductCheckListData\">");
+            sb.Append(EscapeXmlReservedChar(GetProductCheckListListXML(ProductListTable, ProductCheckListData)));
+            sb.Append("</Data>");
+
+            //sb.Append("<Data Name=\"TCRProductData\">");
+            //sb.Append(EscapeXmlReservedChar(GetTCRProductListXML(TCRProductListTable)));
+            //sb.Append("</Data>");
+
+            //sb.Append("<Data Name=\"TCRModelData\">");
+            //sb.Append(EscapeXmlReservedChar(GetTCRModelListXML(TCRModelListTable)));
+            //sb.Append("</Data>");
+
+            sb.Append("<Data Name=\"BankData\">");
+            sb.Append(EscapeXmlReservedChar(GetBankListXML(BankData)));
+            sb.Append("</Data>");
+
+            sb.Append("<Data Name=\"TCRTaxData\">");
+            sb.Append(EscapeXmlReservedChar(GetTCRTaxListXML(TCRTaxData)));
+            sb.Append("</Data>");
+
+            sb.Append("</SyncData>");
+
+            return sb.ToString();
+        }
+
+        private void ErrorMessageXML(String Message)
+        {
+            g_XMLMessageResponse = "<ERROR>" + Message + "</ERROR>";
+        }
+
+        void GetDashBoardMessageInfo(OracleConnection Connection, String LOGINID)
+        {
+            try
+            {
+                //OracleCommand command = new OracleCommand("SELECT MESSAGE, DASHBOARD From LG_USER_MESSAGE_INFO WHERE Upper(LOGINID) = :LOGINID ");
+                //command.Parameters.AddWithValue(":LOGINID", OracleType.VarChar).Value = LOGINID.ToUpper();
+
+                //DataTable table = DataClass.GetData(command, Connection);
+
+                //if (table.Rows.Count > 0)
+                //{
+                //    MESSAGE = table.Rows[0]["MESSAGE"].ToString();
+                //    DASHBOARD = table.Rows[0]["DASHBOARD"].ToString();
+                //}
+                //else
+                //{
+                MESSAGE = "Logged in successfully.";
+                DASHBOARD = " ";
+                //}
+            }
+            catch (Exception e)
+            {
+                ErrorMessageXML(e.Message.ToString());
+            }
+        }
+
+        private string getUserDetail(string LoginId, OracleConnection conn)
+        {
+            try
+            {
+                OracleCommand command = new OracleCommand("select FIRST_NAME||' '||LAST_NAME as NAME,MOBILE_NO,GERP_SHIPTO_CODE,BRANCH from CSNET_MOBILE_USER_MASTER_V Where Upper(EMPLOYEE_NO) = :EMPLOYEE_NO and Upper(DELETE_FLAG)='F' and Upper(DISABLE_FLAG)='F'");
+                command.Parameters.AddWithValue(":EMPLOYEE_NO", OracleType.VarChar).Value = LoginId.ToUpper();
+
+                DataTable table = DataClass.GetData(command, conn);
+                if (table.Rows.Count > 0)
+                {
+                    EMPLOYEENAME = table.Rows[0]["NAME"].ToString();
+                    GERP_SHIPTO_CODE = table.Rows[0]["GERP_SHIPTO_CODE"].ToString();
+                    BRANCH = table.Rows[0]["BRANCH"].ToString();
+                    MOBILENUMBER = table.Rows[0]["MOBILE_NO"].ToString();
+                }
+                else
+                    return null;
+
+                //OracleCommand command1 = new OracleCommand("Select * From tb_profile_mobile_v where resourceid = :resourceid");
+                //command1.Parameters.AddWithValue(":resourceid", OracleType.Number).Value = resourceUserId;
+
+                //DataTable table1 = DataClass.GetData(command1, conn);
+                string UserDetail = "";
+                //if (table1.Rows.Count > 0)
+                //    UserDetail = table1.Rows[0]["UserDetail"].ToString();
+
+                return UserDetail;
+            }
+            catch (Exception e)
+            {
+                ErrorMessageXML(e.Message.ToString());
+                return null;
+            }
+        }
+
+        public string GetAuthenticationXML(OracleConnection Con, bool valid, string UserDetail)
+        {
+            try
+            {
+                DataSet Nextds = new DataSet();
+                StringBuilder sb = new StringBuilder();
+
+                if (valid)
+                {
+                    sb.Append("<?xml version=\"1.0\"?>");
+                    sb.Append("<ServerResponse>");
+
+                    sb.Append("<Result>");
+                    if (valid)
+                        sb.Append("SUCCESS");
+                    else
+                        sb.Append("FAIL");
+                    sb.Append("</Result>");
+
+                    sb.Append("<Message>" + EscapeXmlReservedChar(MESSAGE));
+                    sb.Append("</Message>");
+
+                    sb.Append("<Dashboard>" + EscapeXmlReservedChar(DASHBOARD));
+                    sb.Append("</Dashboard>");
+
+                    sb.Append("<Mobile>" + EscapeXmlReservedChar(MOBILENUMBER) + "</Mobile>");
+
+                    sb.Append("<Name>" + EscapeXmlReservedChar(EMPLOYEENAME) + "</Name>");
+
+                    sb.Append("<Branch>" + EscapeXmlReservedChar(BRANCH) + "</Branch>");
+
+                    sb.Append("<GERP_SHIPTO_CODE>" + EscapeXmlReservedChar(GERP_SHIPTO_CODE) + "</GERP_SHIPTO_CODE>");
+
+                    sb.Append("<ImagePostUrl>" + EscapeXmlReservedChar(ImagePostUrl) + "</ImagePostUrl>");
+
+                    sb.Append("</ServerResponse>");
+                }
+                else
+                {
+                    sb.Append("FAIL");
+                }
+                return sb.ToString();
+            }
+            catch (Exception ex)
+            {
+                //File.AppendAllText(Server.MapPath("~/XMLFiles/syncerr.txt"), "\nbranchid : " + ex.ToString());
+                ErrorMessageXML(ex.Message.ToString());
+                return "";
+            }
+        }
+
+        String GetProductListXML(DataTable ProductListTable)
+        {
+            StringBuilder sb = new StringBuilder();
+            StringBuilder modelList = new StringBuilder();
+
+            sb.Append("<?xml version=\"1.0\"?>");
+            sb.Append("<DataList Name=\"ProductDataList\">");
+
+            for (int i = 0; i < ProductListTable.Rows.Count; i++)
+            {
+                sb.Append("<Product Id=\"" + EscapeXmlReservedChar(ProductListTable.Rows[i]["PRODUCT1_CODE"].ToString()) + "\" Name=\"" + EscapeXmlReservedChar(ProductListTable.Rows[i]["MODEL_DESC"].ToString()) + "\">");
+                sb.Append("</Product>");
+            }
+
+            //foreach (DataRow rowsProduct in ProductListTable.Rows)
+            //{
+            //    sb.Append("<Product Id=\"" + EscapeXmlReservedChar(rowsProduct["PRODUCT1_CODE"].ToString()) + "\" Name=\"" + EscapeXmlReservedChar(rowsProduct["MODEL_DESC"].ToString()) + "\">");
+            //    sb.Append("</Product>");
+            //}
+            sb.Append("</DataList>");
+
+            return sb.ToString();
+        }
+
+        String GetModelListXML(DataTable ModelListTable)
+        {
+            StringBuilder sb = new StringBuilder();
+            StringBuilder modelList = new StringBuilder();
+
+            sb.Append("<?xml version=\"1.0\"?>");
+            sb.Append("<DataList Name=\"ModelDataList\">");
+
+            for (int i = 0; i < ModelListTable.Rows.Count; i++)
+            {
+                sb.Append("<Model Id=\"" + EscapeXmlReservedChar(ModelListTable.Rows[i]["MODEL_CODE"].ToString()) + "\" Product=\"" + EscapeXmlReservedChar(ModelListTable.Rows[i]["PRODUCT1_CODE"].ToString()) + "\" />");//Name=\"" + EscapeXmlReservedChar(ModelListTable.Rows[i]["MODEL_DESC"].ToString()) + "\" 
+            }
+
+            //foreach (DataRow rowsModel in ModelListTable.Rows)
+            //{
+            //    sb.Append("<Model Id=\"" + EscapeXmlReservedChar(rowsModel["MODEL_CODE"].ToString()) + "\" Product=\"" + EscapeXmlReservedChar(rowsModel["PRODUCT1_CODE"].ToString()) + "\" />");//Name=\"" + EscapeXmlReservedChar(rowsModel["MODEL_DESC"].ToString()) + "\" 
+            //}
+            sb.Append("</DataList>");
+
+            return sb.ToString();
+        }
+
+        String GetProductModelListXML(DataTable ModelListTable)
+        {
+            StringBuilder sb = new StringBuilder();
+            StringBuilder modelList = new StringBuilder();
+
+            sb.Append("<?xml version=\"1.0\"?>");
+            sb.Append("<DataList Name=\"ModelDataList\">");
+
+            foreach (DataRow rowsModel in ModelListTable.Rows)
+            {
+                sb.Append("<Model Id=\"" + EscapeXmlReservedChar(rowsModel["MODEL_CODE"].ToString()) +
+                    "\" Product=\"" + EscapeXmlReservedChar(rowsModel["PRODUCT1_CODE"].ToString()) +
+                    "\" Process=\"" + EscapeXmlReservedChar(rowsModel["PROCESS"].ToString()) +
+                    "\" Grade=\"" + EscapeXmlReservedChar(rowsModel["SERVICE_TECHNICAL_GRADE_CODE"].ToString()) + "\" />");
+            }
+
+            //foreach (DataRow rowsModel in ModelListTable.Rows)
+            //{
+            //    sb.Append("<Model Id=\"" + EscapeXmlReservedChar(rowsModel["MODEL_CODE"].ToString()) + "\" Product=\"" + EscapeXmlReservedChar(rowsModel["PRODUCT1_CODE"].ToString()) + "\" />");//Name=\"" + EscapeXmlReservedChar(rowsModel["MODEL_DESC"].ToString()) + "\" 
+            //}
+            sb.Append("</DataList>");
+
+            return sb.ToString();
+        }
+
+        String GetTCRProductListXML(DataTable ProductListTable)
+        {
+            StringBuilder sb = new StringBuilder();
+            StringBuilder modelList = new StringBuilder();
+
+            sb.Append("<?xml version=\"1.0\"?>");
+            sb.Append("<DataList Name=\"TCRProductDataList\">");
+
+            for (int i = 0; i < ProductListTable.Rows.Count; i++)
+            {
+                sb.Append("<Product Id=\"" + EscapeXmlReservedChar(ProductListTable.Rows[i]["PRODUCT1_CODE"].ToString()) + "\" Name=\"" + EscapeXmlReservedChar(ProductListTable.Rows[i]["PRODUCT1_CODE_DESC"].ToString()) + "\">");
+                sb.Append("</Product>");
+            }
+
+            //foreach (DataRow rowsProduct in ProductListTable.Rows)
+            //{
+            //    sb.Append("<Product Id=\"" + EscapeXmlReservedChar(rowsProduct["PRODUCT1_CODE"].ToString()) + "\" Name=\"" + EscapeXmlReservedChar(rowsProduct["PRODUCT1_CODE_DESC"].ToString()) + "\">");
+            //    sb.Append("</Product>");
+            //}
+            sb.Append("</DataList>");
+
+            return sb.ToString();
+        }
+
+        String GetTCRModelListXML(DataTable ModelListTable)
+        {
+            StringBuilder sb = new StringBuilder();
+            StringBuilder modelList = new StringBuilder();
+
+            sb.Append("<?xml version=\"1.0\"?>");
+            sb.Append("<DataList Name=\"TCRModelDataList\">");
+
+            for (int i = 0; i < ModelListTable.Rows.Count; i++)
+            {
+                sb.Append("<Model Id=\"" + EscapeXmlReservedChar(ModelListTable.Rows[i]["MODEL_CODE"].ToString()) + "\" Product=\"" + EscapeXmlReservedChar(ModelListTable.Rows[i]["PRODUCT1_CODE"].ToString()) + "\" />");//Name=\"" + EscapeXmlReservedChar(ModelListTable.Rows[i]["MODEL_DESC"].ToString()) + "\" 
+            }
+
+            //foreach (DataRow rowsModel in ModelListTable.Rows)
+            //{
+            //    sb.Append("<Model Id=\"" + EscapeXmlReservedChar(rowsModel["MODEL_CODE"].ToString()) + "\" Product=\"" + EscapeXmlReservedChar(rowsModel["PRODUCT1_CODE"].ToString()) + "\" />");//Name=\"" + EscapeXmlReservedChar(rowsModel["MODEL_DESC"].ToString()) + "\" 
+            //}
+            sb.Append("</DataList>");
+
+            return sb.ToString();
+        }
+
+        String GetProductCheckListListXML(DataTable ProductListTable, DataTable ProductCheckListTable)
+        {
+            StringBuilder sb = new StringBuilder();
+            StringBuilder modelList = new StringBuilder();
+
+            sb.Append("<?xml version=\"1.0\"?>");
+            sb.Append("<DataList Name=\"ProductCheckListDataList\">");
+
+            //ArrayList listProduct = new ArrayList();
+            for (int i = 0; i < ProductListTable.Rows.Count; i++)
+            {
+                //if (!listProduct.Contains(ProductListTable.Rows[i]["PRODUCT_CODE"].ToString() + "," + ProductListTable.Rows[i]["PROCESS"].ToString())
+                //    && ((ProductListTable.Rows[i]["PROCESS"].ToString() == "BOTH") ? (!listProduct.Contains(ProductListTable.Rows[i]["PRODUCT_CODE"].ToString() + ",AMC")
+                //    && !listProduct.Contains(ProductListTable.Rows[i]["PRODUCT_CODE"].ToString() + ",TCR")) : true)
+                //       && !listProduct.Contains(ProductListTable.Rows[i]["PRODUCT_CODE"].ToString() + ",BOTH"))
+                //{
+                //listProduct.Add(ProductListTable.Rows[i]["PRODUCT1_CODE"].ToString() + "," + ProductListTable.Rows[i]["PROCESS"].ToString());
+                sb.Append("<Product Id=\"" + EscapeXmlReservedChar(ProductListTable.Rows[i]["PRODUCT_CODE"].ToString()) + "\" Name=\"" + EscapeXmlReservedChar(ProductListTable.Rows[i]["PRODUCT_DESC"].ToString()) + "\" Process=\"" + EscapeXmlReservedChar(ProductListTable.Rows[i]["PROCESS"].ToString()) + "\">");
+
+                DataRow[] drProductCheckList = ProductCheckListTable.Select("PRODUCT='" + ProductListTable.Rows[i]["PRODUCT_CODE"].ToString().Trim() + "'");
+                for (int j = 0; j < drProductCheckList.Count(); j++)
+                    sb.Append("<CheckList Name=\"" + EscapeXmlReservedChar(drProductCheckList[j]["CHECKLIST"].ToString()) + "\" Product=\"" + EscapeXmlReservedChar(drProductCheckList[j]["PRODUCT"].ToString()) + "\" />");
+
+                sb.Append("</Product>");
+                //}
+            }
+
+            //for (int i = 0; i < ProductListTable.Rows.Count; i++)
+            //{
+            //    sb.Append("<Product Id=\"" + EscapeXmlReservedChar(ProductListTable.Rows[i]["PRODUCT1_CODE"].ToString()) + "\" Name=\"" + EscapeXmlReservedChar(ProductListTable.Rows[i]["PRODUCT1_CODE_DESC"].ToString()) + "\" Process=\"" + EscapeXmlReservedChar(ProductListTable.Rows[i]["PROCESS"].ToString()) + "\">");
+
+            //    DataRow[] drProductCheckList = ProductCheckListTable.Select("PRODUCT='" + ProductListTable.Rows[i]["PRODUCT1_CODE"].ToString().Trim() + "'");
+            //    for (int j = 0; j < drProductCheckList.Count(); j++)
+            //        sb.Append("<CheckList Name=\"" + EscapeXmlReservedChar(drProductCheckList[j]["CHECKLIST"].ToString()) + "\" Product=\"" + EscapeXmlReservedChar(drProductCheckList[j]["PRODUCT"].ToString()) + "\" />");
+
+            //    sb.Append("</Product>");
+            //}
+
+            sb.Append("</DataList>");
+
+            return sb.ToString();
+        }
+
+        String GetBankListXML(DataTable BankTable)
+        {
+            StringBuilder sb = new StringBuilder();
+            StringBuilder modelList = new StringBuilder();
+
+            sb.Append("<?xml version=\"1.0\"?>");
+            sb.Append("<DataList Name=\"BankDataList\">");
+
+            for (int i = 0; i < BankTable.Rows.Count; i++)
+            {
+                sb.Append("<Bank Id=\"" + EscapeXmlReservedChar(BankTable.Rows[i]["BANK_NAME"].ToString()) + "\" Name=\"" + EscapeXmlReservedChar(BankTable.Rows[i]["BANK_NAME"].ToString()) + "\" />");
+            }
+
+            sb.Append("</DataList>");
+
+            return sb.ToString();
+        }
+
+        String GetTCRTaxListXML(DataTable BankTable)
+        {
+            StringBuilder sb = new StringBuilder();
+            StringBuilder modelList = new StringBuilder();
+
+            sb.Append("<?xml version=\"1.0\"?>");
+            sb.Append("<DataList Name=\"TCRTaxDataList\">");
+
+            for (int i = 0; i < BankTable.Rows.Count; i++)
+            {
+                sb.Append("<TCRTax Id=\"" + EscapeXmlReservedChar(BankTable.Rows[i]["TAX_RATE"].ToString()) + "\" Name=\"" + EscapeXmlReservedChar(BankTable.Rows[i]["TAX_RATE"].ToString()) + "\" />");
+            }
+
+            sb.Append("</DataList>");
+
+            return sb.ToString();
+        }
+
+        string EscapeXmlReservedChar(string str)
+        {
+            return str.Replace("&", "&amp;").Replace("\"", "&quot;").Replace("'", "&apos;").Replace("<", "&lt;").Replace(">", "&gt;");
+        }
+
+        bool SyncStatus(OracleConnection conn)
+        {
+            OracleCommand cmdSelectStatus = new OracleCommand();
+            cmdSelectStatus.Parameters.AddWithValue(":LOGINID", OracleType.VarChar).Value = LoginId.ToUpper();
+            cmdSelectStatus.CommandText = @"select * from SyncStatus where LOGINID=:LOGINID";
+            DataTable dtSelectStatus = DataClass.GetData(cmdSelectStatus, conn);
+
+            if (dtSelectStatus.Rows.Count > 0)
+            {
+                LastSyncDateString = dtSelectStatus.Rows[0]["MODIFICATIONDATE"].ToString();
+                return true;
+            }
+            else
+                return false;
+        }
+    }
+}

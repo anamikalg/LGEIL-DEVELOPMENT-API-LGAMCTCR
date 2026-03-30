@@ -1,0 +1,9 @@
+
+Data:-------Hlpplancode--------
+ORA-06550: line 1, column 7:
+PLS-00306: wrong number or types of arguments in call to 'GET_HLPPLAN_CODE'
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR

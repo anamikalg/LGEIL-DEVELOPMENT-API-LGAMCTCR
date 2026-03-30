@@ -1,0 +1,7 @@
+
+Data:-------AttendanceApprovalRejection--------
+The ConnectionString property has not been initialized.
+System.Data.DataTable GetDataTable(System.Data.OracleClient.OracleCommand, System.String)
+LGAMCTCR
+Service:-------AttendanceApprovalRejection--------
+Object reference not set to an instance of an object.__LGAMCTCR_   at LGAMCTCR.Service.LGService.AttendanceApprovalRejection(AttendanceApprovalManagerListParam InputParam)

@@ -1,0 +1,5 @@
+
+Error(ProcessTCR) : Column 'TOTAL_AMOUNT' does not belong to table TCRUpdates.
+Error(ProcessTCR) : Cannot find table 1.
+Error(ProcessTCR) : Cannot find table 1.
+Error(ProcessTCR) : Cannot find table 1.
